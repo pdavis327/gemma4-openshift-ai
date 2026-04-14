@@ -1,0 +1,31 @@
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: gemma4-e4b
+  annotations:
+    opendatahub.io/hardware-profile-name: nvidia
+    opendatahub.io/hardware-profile-namespace: redhat-ods-applications
+    opendatahub.io/model-type: generative
+    security.opendatahub.io/enable-auth: "true"
+    serving.kserve.io/deploymentMode: RawDeployment
+    openshift.io/display-name: Gemma 4 E4B
+  labels:
+    networking.kserve.io/visibility: exposed
+    opendatahub.io/dashboard: "true"
+  finalizers:
+    - inferenceservice.finalizers
+    - odh.inferenceservice.finalizers
+spec:
+  predictor:
+    automountServiceAccountToken: false
+    deploymentStrategy:
+      type: RollingUpdate
+      rollingUpdate:
+        maxSurge: 0
+        maxUnavailable: 1
+    model:
+      modelFormat:
+        name: vLLM
+      name: ""
+      runtime: gemma4-e4b
+      storageUri: hf://google/gemma-4-E4B-it

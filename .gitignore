@@ -1,0 +1,3 @@
+manifests/huggingface-secret.local.yaml
+*.kubeconfig
+.env
